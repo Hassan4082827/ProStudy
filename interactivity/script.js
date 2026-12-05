@@ -184,6 +184,24 @@ function getMetadataUrl() {
     return 'https://raw.githubusercontent.com/hassan4082827/ProStudyStorage/main/metadata.json?v=' + Date.now();
 }
 
+function getTrustedHomeworkFileUrl(value) {
+    try {
+        const url = new URL(value);
+        if (url.protocol !== 'https:' ||
+            url.hostname !== 'raw.githubusercontent.com' ||
+            url.port ||
+            url.username ||
+            url.password ||
+            !url.pathname.startsWith('/hassan4082827/ProStudyStorage/')) {
+            return null;
+        }
+
+        return url.href;
+    } catch (error) {
+        return null;
+    }
+}
+
 function ensureToastContainer() {
     let container = document.getElementById('homework-toast-container');
     if (container) return container;
@@ -238,7 +256,8 @@ function ensureSubjectActionButton(row) {
 }
 
 function attachHomeworkDownloadAction(row, fileUrl, fileName) {
-    if (!fileUrl) return;
+    const trustedFileUrl = getTrustedHomeworkFileUrl(fileUrl);
+    if (!trustedFileUrl) return;
 
     const wrapper = ensureSubjectActionButton(row);
     if (!wrapper) return;
@@ -251,14 +270,30 @@ function attachHomeworkDownloadAction(row, fileUrl, fileName) {
 
     const overlay = document.createElement('div');
     overlay.className = 'subject-overlay';
-    overlay.innerHTML = `
-        <a href="${fileUrl}" download="${fileName}" class="subject-action download-btn" aria-label="Download attachment">
-            <i class="fa fa-download"></i> Download
-        </a>
-        <button type="button" class="subject-action cancel-btn" aria-label="Close subject action">
-            <i class="fa fa-xmark"></i>
-        </button>
-    `;
+    const downloadLink = document.createElement('a');
+    downloadLink.href = trustedFileUrl;
+    downloadLink.download = String(fileName || 'study_material.pdf')
+        .replace(/[\\/\u0000-\u001f\u007f]/g, '_')
+        .slice(0, 128);
+    downloadLink.className = 'subject-action download-btn';
+    downloadLink.setAttribute('aria-label', 'Download attachment');
+
+    const downloadIcon = document.createElement('i');
+    downloadIcon.className = 'fa fa-download';
+    downloadLink.appendChild(downloadIcon);
+    downloadLink.appendChild(document.createTextNode(' Download'));
+
+    const cancelButton = document.createElement('button');
+    cancelButton.type = 'button';
+    cancelButton.className = 'subject-action cancel-btn';
+    cancelButton.setAttribute('aria-label', 'Close subject action');
+
+    const cancelIcon = document.createElement('i');
+    cancelIcon.className = 'fa fa-xmark';
+    cancelButton.appendChild(cancelIcon);
+
+    overlay.appendChild(downloadLink);
+    overlay.appendChild(cancelButton);
 
     wrapper.appendChild(overlay);
 
@@ -344,7 +379,7 @@ async function initializeHomeworkSubjectActions() {
         const lookupKey = `${normalizeMetadataKey(dateText)}|${normalizeMetadataKey(subjectText)}`;
         const record = recordMap.get(lookupKey);
 
-        if (record && record.fileUrl) {
+        if (record && getTrustedHomeworkFileUrl(record.fileUrl)) {
             attachHomeworkDownloadAction(row, record.fileUrl, record.fileName || record.name || 'study_material.pdf');
             return;
         }
