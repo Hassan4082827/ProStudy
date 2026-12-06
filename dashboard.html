@@ -223,6 +223,8 @@ function openProStudyMessaging(event) {
     event.preventDefault();
     if (typeof ProStudyApp !== 'undefined' && typeof ProStudyApp.openMessaging === 'function') {
         ProStudyApp.openMessaging();
+    } else if (typeof ProStudyApp !== 'undefined') {
+        showToast('Update ProStudy to access the Messaging preview.');
     } else {
         showToast('ProStudy Messaging is available in the Android app.');
     }
