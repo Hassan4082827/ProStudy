@@ -182,6 +182,11 @@
                 <div class="info"><h3>Requests</h3><p>Send a message</p></div>
             </a></div>
 
+            <div class="border-wrapper"><a href="#" class="nav-card" onclick="return openProStudyMessaging(event)">
+                <div class="icon-sq bg-blue"><i class="fa fa-comments"></i></div>
+                <div class="info"><h3>ProStudy Messaging</h3><p>Global group and private chats</p></div>
+            </a></div>
+
             <div class="border-wrapper"><a href="quickquiz.html" class="nav-card">
                 <div class="icon-sq bg-yellow"><i class="fa fa-bolt"></i></div>
                 <div class="info"><h3>QuickQuiz</h3><p>Take Quiz</p></div>
@@ -213,6 +218,16 @@
 <script>
 const welcomeText = document.getElementById('welcome-text');
 const nameModal = document.getElementById('name-modal');
+
+function openProStudyMessaging(event) {
+    event.preventDefault();
+    if (typeof ProStudyApp !== 'undefined' && typeof ProStudyApp.openMessaging === 'function') {
+        ProStudyApp.openMessaging();
+    } else {
+        showToast('ProStudy Messaging is available in the Android app.');
+    }
+    return false;
+}
 
 // 🚀 On Load
 window.addEventListener('load', () => {
