@@ -14,6 +14,8 @@
             background: #f4f7ff;
             overflow-x: hidden;
             font-family: "Inter", sans-serif;
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
         }
 
         body.dark-mode {
@@ -667,6 +669,44 @@
             }
             .modal-arrow.prev { left: 14px; }
             .modal-arrow.next { right: 14px; }
+        }
+
+        @media (max-width: 360px) {
+            .store-shell {
+                padding-left: 8px;
+                padding-right: 8px;
+            }
+
+            .store-hero,
+            .featured-card,
+            .side-panel,
+            .detail-panel,
+            .app-card {
+                padding-left: 18px;
+                padding-right: 18px;
+            }
+
+            .store-hero h1 {
+                font-size: 1.85rem;
+            }
+
+            .featured-card h2 {
+                font-size: 1.55rem;
+            }
+
+            .featured-row {
+                gap: 10px;
+            }
+
+            .featured-logo {
+                width: 54px;
+                height: 54px;
+            }
+
+            .store-hero p,
+            .featured-card p {
+                font-size: 0.88rem;
+            }
         }
     </style>
     <link rel="stylesheet" href="interface/dashboard-system.css">
