@@ -270,8 +270,9 @@ h1{margin:0 0 0 10px;font-size:26px;}
     margin-top:2px;
 }
 </style>
+<link rel="stylesheet" href="interface/dashboard-system.css">
 </head>
-<body>
+<body class="dashboard-system about-page">
 
 <div class="header">
 <div class="header-top">
@@ -482,12 +483,12 @@ onclick="triggerGoogleUpgrade()" style="display: none;">
 
 <div class="row">
 <span>Latest App Version</span>
-<b class="red">3.2.5</b>
+<b class="red">3.3.0</b>
 </div>
 
 <div class="row">
 <span>Combined Version</span>
-<b id="combinedVersion">3.2.5</b>
+<b id="combinedVersion">3.3.0</b>
 </div>
 
 <div class="row">
@@ -1012,7 +1013,7 @@ function syncWithJava() {
     let status = document.getElementById("status");
     let bindCard = document.getElementById("googleBindCard");
 
-    let latestCode = 325;
+    let latestCode = 330;
 
     if (typeof ProStudyApp !== 'undefined') {
 

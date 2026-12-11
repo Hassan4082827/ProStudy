@@ -1,0 +1,264 @@
+body.dashboard-system {
+    background:
+        radial-gradient(circle at 15% 0%, rgba(59, 130, 246, 0.16), transparent 34%),
+        radial-gradient(circle at 90% 18%, rgba(168, 85, 247, 0.10), transparent 30%),
+        var(--bg-light);
+}
+
+body.dashboard-system.dark-mode {
+    background:
+        radial-gradient(circle at 15% 0%, rgba(59, 130, 246, 0.13), transparent 34%),
+        radial-gradient(circle at 90% 18%, rgba(168, 85, 247, 0.08), transparent 30%),
+        var(--bg-light);
+}
+
+body.dashboard-system .top-container {
+    width: calc(100% - 28px);
+    max-width: 760px;
+    height: 64px;
+    margin: 14px auto 0;
+    padding: 0 14px 0 16px;
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    border-radius: 22px;
+    box-shadow: 0 14px 35px rgba(15, 23, 42, 0.08);
+}
+
+body.dashboard-system .logo-img {
+    width: 42px;
+    height: 42px;
+}
+
+body.dashboard-system .main-content {
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 18px 14px 42px;
+}
+
+.page-hero {
+    position: relative;
+    overflow: hidden;
+    min-height: 154px;
+    margin-bottom: 28px;
+    padding: 26px 28px;
+    border-radius: 30px;
+    color: #fff;
+    background: linear-gradient(135deg, #2563eb, #4f46e5);
+    box-shadow: 0 22px 45px rgba(37, 99, 235, 0.20);
+}
+
+.page-hero::before,
+.page-hero::after {
+    content: "";
+    position: absolute;
+    border-radius: 999px;
+    pointer-events: none;
+}
+
+.page-hero::before {
+    width: 190px;
+    height: 190px;
+    right: -80px;
+    top: -86px;
+    background: rgba(255, 255, 255, 0.13);
+}
+
+.page-hero::after {
+    width: 110px;
+    height: 110px;
+    right: 72px;
+    bottom: -92px;
+    border: 20px solid rgba(255, 255, 255, 0.10);
+}
+
+.page-hero-copy {
+    position: relative;
+    z-index: 1;
+    max-width: 560px;
+}
+
+.page-hero-eyebrow {
+    margin: 0 0 8px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.78;
+}
+
+.page-hero h1 {
+    margin: 0;
+    font-size: clamp(2rem, 7vw, 3rem);
+    line-height: 1;
+    letter-spacing: -0.055em;
+}
+
+.page-hero-copy > p:last-child {
+    margin: 12px 0 0;
+    max-width: 500px;
+    color: rgba(255, 255, 255, 0.84);
+    font-size: 0.88rem;
+    line-height: 1.55;
+}
+
+.page-panel {
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    border-radius: 24px;
+    background: var(--panel-strong);
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.055);
+}
+
+body.dashboard-system.dark-mode .page-panel {
+    border-color: rgba(148, 163, 184, 0.16);
+    box-shadow: 0 14px 34px rgba(2, 6, 23, 0.28);
+}
+
+body.dashboard-system .block-container,
+body.dashboard-system .request-form-container,
+body.dashboard-system .qq-card,
+body.dashboard-system .nav-card {
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    border-radius: 24px;
+    background: var(--panel-strong);
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.055);
+}
+
+body.dashboard-system .block-container {
+    padding: 8px;
+}
+
+body.dashboard-system .item-row {
+    border-radius: 18px;
+    border-bottom: 0;
+    transition: background 0.18s ease;
+}
+
+body.dashboard-system .item-row:hover {
+    background: rgba(59, 130, 246, 0.055);
+}
+
+body.dashboard-system .date-header {
+    margin: 0 5px 10px;
+    color: var(--text-muted);
+}
+
+body.dashboard-system .request-form-container,
+body.dashboard-system .qq-card {
+    padding: 26px;
+}
+
+body.dashboard-system .send-btn,
+body.dashboard-system .qq-btn-primary {
+    border-radius: 16px;
+    box-shadow: 0 10px 22px rgba(37, 99, 235, 0.22);
+}
+
+body.dashboard-system .qq-input {
+    border-radius: 15px;
+    background: var(--panel-alt);
+    border-color: var(--border);
+    color: var(--text-main);
+}
+
+body.dashboard-system .qq-card {
+    margin-bottom: 14px;
+}
+
+body.dashboard-system .store-hero,
+body.dashboard-system .featured-card,
+body.dashboard-system .side-panel,
+body.dashboard-system .detail-panel,
+body.dashboard-system .app-card {
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.055);
+}
+
+body.dashboard-system .store-hero {
+    background: linear-gradient(135deg, #2563eb, #4f46e5);
+    color: #fff;
+}
+
+body.dashboard-system.store-page .main-content {
+    max-width: 1180px;
+}
+
+body.dashboard-system .store-hero p {
+    color: rgba(255, 255, 255, 0.84);
+}
+
+body.dashboard-system .store-hero .tag {
+    background: rgba(255, 255, 255, 0.16);
+    color: #fff;
+}
+
+body.dashboard-system.about-page {
+    background:
+        radial-gradient(circle at 15% 0%, rgba(59, 130, 246, 0.16), transparent 34%),
+        radial-gradient(circle at 90% 18%, rgba(168, 85, 247, 0.10), transparent 30%),
+        var(--bg, #f4f7ff);
+}
+
+body.dashboard-system.about-page.dark {
+    background:
+        radial-gradient(circle at 15% 0%, rgba(59, 130, 246, 0.13), transparent 34%),
+        radial-gradient(circle at 90% 18%, rgba(168, 85, 247, 0.08), transparent 30%),
+        var(--bg, #0b1220);
+}
+
+body.dashboard-system.about-page .header {
+    max-width: 760px;
+    margin: 14px auto 0;
+    padding: 22px 20px;
+    border: 1px solid var(--border);
+    border-radius: 26px;
+    background: var(--header);
+    box-shadow: 0 14px 35px var(--shadow);
+}
+
+body.dashboard-system.about-page .card,
+body.dashboard-system.about-page .about-copy,
+body.dashboard-system.about-page .account-section,
+body.dashboard-system.about-page .file-section,
+body.dashboard-system.about-page .notification-section {
+    max-width: 760px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+body.dashboard-system.about-page .card,
+body.dashboard-system.about-page .about-copy,
+body.dashboard-system.about-page .account-panel,
+body.dashboard-system.about-page .file-panel,
+body.dashboard-system.about-page .notification-trigger {
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    box-shadow: 0 12px 30px var(--shadow);
+}
+
+@media (max-width: 620px) {
+    body.dashboard-system .top-container {
+        width: calc(100% - 20px);
+        margin-top: 10px;
+    }
+
+    body.dashboard-system .main-content {
+        padding: 14px 10px 34px;
+    }
+
+    .page-hero {
+        min-height: 140px;
+        padding: 24px 22px;
+        border-radius: 26px;
+    }
+
+    body.dashboard-system .request-form-container,
+    body.dashboard-system .qq-card {
+        padding: 22px 18px;
+    }
+
+    body.dashboard-system.about-page .header {
+        width: calc(100% - 20px);
+        margin-top: 10px;
+        border-radius: 24px;
+    }
+}

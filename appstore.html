@@ -669,8 +669,9 @@
             .modal-arrow.next { right: 14px; }
         }
     </style>
+    <link rel="stylesheet" href="interface/dashboard-system.css">
 </head>
-<body>
+    <body class="dashboard-system store-page">
     <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
 
     <header class="top-container">
@@ -712,16 +713,16 @@
                         <h2 id="featuredTitle">ProStudy APK</h2>
                     </div>
 
-                    <p id="featuredDesc">A compact student app for homework, updates, request tools, and revision workflows.</p>
+                    <p id="featuredDesc">A compact student app with homework, updates, request tools, revision workflows, and TLS-only Global/private messaging (not end-to-end encrypted).</p>
 
                     <div class="meta-row" id="featuredMeta">
-                        <span class="meta-pill"><i class="fa fa-hard-drive"></i> 2.1 MB</span>
+                        <span class="meta-pill"><i class="fa fa-hard-drive"></i> 2.2 MB</span>
                         <span class="meta-pill"><i class="fa fa-download"></i> 7 downloads</span>
                         <span class="meta-pill"><i class="fa fa-star"></i> _ rating</span>
                     </div>
                 </div>
 
-                <a href="./assets/ProStudy-3.2.5-Release.apk" download id="featuredActionBtn" class="download-btn">
+                <a href="./assets/ProStudy-3.3.0-Release.apk" download id="featuredActionBtn" class="download-btn">
                     <span class="progress-fill"></span>
                     <span class="download-content">
                         <i class="fa fa-download"></i>
@@ -772,13 +773,13 @@
                 <aside class="meta-box">
                     <h4>APK details</h4>
                     <div class="meta-list">
-                        <div class="meta-item"><span>Version</span><span id="versionValue">3.2.5</span></div>
+                        <div class="meta-item"><span>Version</span><span id="versionValue">3.3.0</span></div>
                         <div class="meta-item"><span>Package</span><span id="packageValue">com.hassan.prostudy</span></div>
                         <div class="meta-item"><span>Released</span><span id="releasedValue">2026-12-06</span></div>
-                        <div class="meta-item"><span>Size</span><span id="sizeValue">2.1 MB</span></div>
+                        <div class="meta-item"><span>Size</span><span id="sizeValue">2.2 MB</span></div>
                         <div class="meta-item"><span>Downloads</span><span id="downloadsValue">7</span></div>
                         <div class="meta-item"><span>Min Android</span><span id="androidValue">Android 6.0 (Marshmallow)+</span></div>
-                        <div class="meta-item"><span>SHA256</span><span id="shaValue">AC:66:24:E0:B5:21:C2:73:7A:3C:37:32:81:52:96:2F:70:09:3E:F6:96:18:9D:DB:AA:2A:C0:C8:CA:A5:7D:AF</span></div>
+                        <div class="meta-item"><span>SHA256</span><span id="shaValue">AC:96:41:20:90:0D:B3:E2:CA:D1:06:87:55:E9:3C:AC:47:C0:E7:5D:70:CC:97:03:3F:23:2C:BD:9D:B4:07:BC</span></div>
                     </div>
                 </aside>
             </div>
@@ -800,16 +801,16 @@
         const apps = [
             {
                 name: 'ProStudyApp',
-                description: 'A compact student app for homework, updates, request tools, and revision workflows.',
-                size: '2.1 MB',
+                description: 'A compact student app with homework, updates, request tools, revision workflows, and TLS-only Global/private messaging (not end-to-end encrypted).',
+                size: '2.2 MB',
                 rating: '_',
                 price: 'Free',
                 downloads: 7,
-                version: '3.2.5',
+                version: '3.3.0',
                 packageName: 'com.hassan.prostudy',
                 released: '2026-12-06',
                 android: 'Android 6.0 (Marshmallow)+',
-                sha256: 'AC:66:24:E0:B5:21:C2:73:7A:3C:37:32:81:52:96:2F:70:09:3E:F6:96:18:9D:DB:AA:2A:C0:C8:CA:A5:7D:AF',
+                sha256: 'AC:96:41:20:90:0D:B3:E2:CA:D1:06:87:55:E9:3C:AC:47:C0:E7:5D:70:CC:97:03:3F:23:2C:BD:9D:B4:07:BC',
                 color: 'linear-gradient(135deg, #3b82f6, #2563eb)',
                 logo: 'assets/main.png',
                 screenshots: ['assets/main.png', 'assets/main.png', 'assets/main.png', 'assets/main.png', 'assets/main.png']
@@ -1025,7 +1026,7 @@
         function checkNativeAppStoreState() {
             if (typeof ProStudyApp !== 'undefined') {
                 const installedCode = parseInt(ProStudyApp.getVersionCode() || '0', 10);
-                const latestVersionCode = 325;
+                const latestVersionCode = 330;
 
                 if (installedCode >= latestVersionCode) {
                     setFeaturedButtonState('native-updated', 'Already in App', 100);

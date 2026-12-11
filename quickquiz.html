@@ -21,6 +21,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="interface/style.css"> 
+    <link rel="stylesheet" href="interface/dashboard-system.css">
     
     <style>
         .hidden { display: none; }
@@ -117,7 +118,7 @@
         }
     </style>
 </head>
-<body>
+<body class="dashboard-system">
 
     <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
 
@@ -144,7 +145,13 @@
 
     <main class="main-content">
         <section id="setup-view">
-            <h1 class="greeting-h1">New Quiz</h1>
+            <section class="page-hero">
+                <div class="page-hero-copy">
+                    <p class="page-hero-eyebrow">Revision tool</p>
+                    <h1>New Quiz</h1>
+                    <p>Create a quick study quiz from your own questions and answers.</p>
+                </div>
+            </section>
             <div class="qq-card">
                 <div id="q-count" class="qq-badge">0 Questions Added</div>
                 <input type="text" id="q-in" class="qq-input" placeholder="Enter your Question...">
@@ -162,7 +169,13 @@
         </section>
 
         <section id="play-view" class="hidden">
-            <h1 class="greeting-h1">Solve Quiz</h1>
+            <section class="page-hero">
+                <div class="page-hero-copy">
+                    <p class="page-hero-eyebrow">Practice mode</p>
+                    <h1>Solve Quiz</h1>
+                    <p>Answer every question and check your score at the end.</p>
+                </div>
+            </section>
             <div id="questions-list"></div>
             <button class="qq-btn-primary" style="margin-top: 20px;" onclick="checkResults()">
                 Submit All Answers

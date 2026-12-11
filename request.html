@@ -19,6 +19,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="interface/style.css">
+    <link rel="stylesheet" href="interface/dashboard-system.css">
     <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
     <link rel="canonical" content="https://hassan4082827.github.io/ProStudy/request.html">
@@ -108,7 +109,7 @@
         .send-btn:active { transform: scale(0.98); }
     </style>
 </head>
-<body>
+<body class="dashboard-system">
 
     <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
 
@@ -134,7 +135,13 @@
     </nav>
 
     <main class="main-content">
-        <h1 class="greeting-h1">Request</h1>
+        <section class="page-hero">
+            <div class="page-hero-copy">
+                <p class="page-hero-eyebrow">Send a request</p>
+                <h1>Request</h1>
+                <p>Share a message or request with the ProStudy team.</p>
+            </div>
+        </section>
         
         <form class="request-form-container" action="https://formsubmit.co/ajax/2350259b2e67e0666d25a33e4f1fb661" method="POST">
             

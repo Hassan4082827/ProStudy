@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="interface/style.css">
+    <link rel="stylesheet" href="interface/dashboard-system.css">
     <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
     <style>
@@ -20,7 +21,7 @@
         }
     </style>
 </head>
-<body>
+<body class="dashboard-system">
 
     <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
 
@@ -50,7 +51,13 @@
     </nav>
 
     <main class="main-content">
-        <h1 class="greeting-h1">News Feed</h1>
+        <section class="page-hero">
+            <div class="page-hero-copy">
+                <p class="page-hero-eyebrow">School updates</p>
+                <h1>News Feed</h1>
+                <p>Important announcements and the latest information from your school community.</p>
+            </div>
+        </section>
 
         <div class="nav-card">
             <div class="info">
